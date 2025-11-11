@@ -28,6 +28,7 @@ function App() {
   const [foodPosition, setFoodPosition] = useState(randomFoodPosition);
   const [isStarted, setIsStarted] = useState(false);
   const [gameOver, setGameOver] = useState(false);
+  const [snakeColor, setSnakeColor] = useState("#e7da3d");
   const playgroundRef = useRef();
 
   useEffect(() => {
@@ -87,6 +88,18 @@ function App() {
 
       {!isStarted && (
         <>
+          <div className="color-picker-container">
+            <label htmlFor="snakeColor" className="color-label">
+              Choose Snake Color:
+            </label>
+            <input
+              type="color"
+              id="snakeColor"
+              value={snakeColor}
+              onChange={(e) => setSnakeColor(e.target.value)}
+              className="color-picker"
+            />
+          </div>
           <button
             onClick={() => {
               setIsStarted(true);
@@ -116,7 +129,7 @@ function App() {
           </button>
         </>
       )}
-      <Snake snake={snake} lastDirection={lastDirection} />
+      <Snake snake={snake} lastDirection={lastDirection} snakeColor={snakeColor} />
       {!gameOver && (
         <>
           <Food position={foodPosition} />
