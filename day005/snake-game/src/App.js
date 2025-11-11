@@ -22,12 +22,22 @@ const initialSnake = {
   speed: 100,
 };
 
+const colorOptions = [
+  { name: "Yellow", value: "#e7da3d" },
+  { name: "Green", value: "#3de75f" },
+  { name: "Red", value: "#e73d3d" },
+  { name: "Blue", value: "#3d7fe7" },
+  { name: "Purple", value: "#9f3de7" },
+  { name: "Orange", value: "#e7a33d" },
+];
+
 function App() {
   const [snake, setSnake] = useState(initialSnake.snake);
   const [lastDirection, setLastDirection] = useState(initialSnake.direction);
   const [foodPosition, setFoodPosition] = useState(randomFoodPosition);
   const [isStarted, setIsStarted] = useState(false);
   const [gameOver, setGameOver] = useState(false);
+  const [snakeColor, setSnakeColor] = useState(colorOptions[0].value);
   const playgroundRef = useRef();
 
   useEffect(() => {
@@ -87,6 +97,23 @@ function App() {
 
       {!isStarted && (
         <>
+          <div className="color-selector">
+            <div className="color-label">Choose Snake Color:</div>
+            <div className="color-options">
+              {colorOptions.map((colorOption) => (
+                <button
+                  key={colorOption.value}
+                  className={`color-btn ${
+                    snakeColor === colorOption.value ? "selected" : ""
+                  }`}
+                  style={{ backgroundColor: colorOption.value }}
+                  onClick={() => setSnakeColor(colorOption.value)}
+                  title={colorOption.name}
+                  aria-label={`Select ${colorOption.name} color`}
+                />
+              ))}
+            </div>
+          </div>
           <button
             onClick={() => {
               setIsStarted(true);
@@ -116,7 +143,7 @@ function App() {
           </button>
         </>
       )}
-      <Snake snake={snake} lastDirection={lastDirection} />
+      <Snake snake={snake} lastDirection={lastDirection} color={snakeColor} />
       {!gameOver && (
         <>
           <Food position={foodPosition} />
