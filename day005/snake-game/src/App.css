@@ -48,3 +48,26 @@ button {
   color: #eb2d2d;
   opacity: 0.5;
 }
+
+.color-picker-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  z-index: 4;
+}
+
+.color-label {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.color-picker {
+  width: 100px;
+  height: 40px;
+  border: 2px solid white;
+  border-radius: 5px;
+  cursor: pointer;
+}
